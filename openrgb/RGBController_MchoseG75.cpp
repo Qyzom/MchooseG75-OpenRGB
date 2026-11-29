@@ -110,15 +110,7 @@ void RGBController_MchoseG75::DeviceUpdateLEDs()
     unsigned int brightness = modes[active_mode].brightness;
     if((modes[active_mode].flags & MODE_FLAG_HAS_BRIGHTNESS) && brightness < 100)
     {
-        std::vector<RGBColor> scaled_colors(colors.size());
-        for(size_t i = 0; i < colors.size(); ++i)
-        {
-            unsigned char r = (RGBGetRValue(colors[i]) * brightness) / 100;
-            unsigned char g = (RGBGetGValue(colors[i]) * brightness) / 100;
-            unsigned char b = (RGBGetBValue(colors[i]) * brightness) / 100;
-            scaled_colors[i] = ToRGBColor(r, g, b);
-        }
-        controller->SetLEDsDirect(scaled_colors);
+        controller->SetLEDsDirect(MchoseG75Controller::ScaleBrightness(colors, brightness));
     }
     else
     {

@@ -10,6 +10,8 @@
 
 #pragma once
 
+#include <cstddef>
+#include <cstdint>
 #include <string>
 #include <vector>
 #include <chrono>
@@ -37,16 +39,16 @@ enum
     MCHOSE_G75_MODE_WIRELESS = 1
 };
 
-#define MCHOSE_G75_WIRED_VID        0x258A
-#define MCHOSE_G75_WIRED_PID        0x010C
+inline constexpr uint16_t MCHOSE_G75_WIRED_VID        = 0x258A;
+inline constexpr uint16_t MCHOSE_G75_WIRED_PID        = 0x010C;
 
-#define MCHOSE_G75_WIRELESS_VID     0x41E4
-#define MCHOSE_G75_WIRELESS_PID     0x2001
+inline constexpr uint16_t MCHOSE_G75_WIRELESS_VID     = 0x41E4;
+inline constexpr uint16_t MCHOSE_G75_WIRELESS_PID     = 0x2001;
 
-#define MCHOSE_G75_LEDS_COUNT       126
-#define MCHOSE_G75_WIRED_BUF_SIZE   520
-#define MCHOSE_G75_WIRELESS_CHUNKS  27
-#define MCHOSE_G75_CHUNK_SIZE       14
+inline constexpr size_t   MCHOSE_G75_LEDS_COUNT       = 126;
+inline constexpr size_t   MCHOSE_G75_WIRED_BUF_SIZE   = 520;
+inline constexpr int      MCHOSE_G75_WIRELESS_CHUNKS  = 27;
+inline constexpr size_t   MCHOSE_G75_CHUNK_SIZE       = 14;
 
 class MchoseG75Controller
 {
@@ -55,19 +57,22 @@ public:
     ~MchoseG75Controller();
 
     std::string GetLocation();
-    std::string GetName();
+    std::string GetName() const;
     std::string GetSerialString();
-    int         GetConnectionMode();
+    int         GetConnectionMode() const;
 
     void        SetLEDsDirect(const std::vector<RGBColor>& colors);
     void        Reconnect();
+
+    static bool IsMatchingInterface(const hid_device_info* info, int mode);
+    static std::vector<RGBColor> ScaleBrightness(const std::vector<RGBColor>& colors, unsigned int brightness);
 
 private:
     hid_device* dev;
     std::string location;
     int         mode;
 
-    std::recursive_mutex                  dev_mutex;
+    std::mutex                            dev_mutex;
     std::chrono::steady_clock::time_point last_reconnect_time;
 
     std::mutex                            update_mutex;
@@ -77,8 +82,10 @@ private:
     bool                                  has_pending_update;
     std::vector<RGBColor>                 pending_colors;
 
+    void        ReconnectLocked();
     void        WorkerThreadLoop();
     void        SendFrame(const std::vector<RGBColor>& colors);
     void        SetLEDsDirectWired(const std::vector<RGBColor>& colors);
     void        SetLEDsDirectWireless(const std::vector<RGBColor>& colors);
+    static void PackPlanarRGB(const std::vector<RGBColor>& colors, unsigned char* dst);
 };

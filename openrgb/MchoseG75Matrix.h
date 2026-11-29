@@ -11,10 +11,10 @@
 
 #include "MchoseG75Controller.h"
 
-#define MCHOSE_G75_MATRIX_ROWS 6
-#define MCHOSE_G75_MATRIX_COLS 16
+inline constexpr unsigned int MCHOSE_G75_MATRIX_ROWS = 6;
+inline constexpr unsigned int MCHOSE_G75_MATRIX_COLS = 16;
 
-static const unsigned int g75_matrix_map[MCHOSE_G75_MATRIX_ROWS][MCHOSE_G75_MATRIX_COLS] =
+inline constexpr unsigned int g75_matrix_map[MCHOSE_G75_MATRIX_ROWS][MCHOSE_G75_MATRIX_COLS] =
 {
     /* Esc   F1    F2    F3    F4    F5    F6    F7    F8    F9   F10   F11   F12  PrtSc  Del  Knob */
     {   0,    6,   12,   18,   24,   30,   36,   42,   48,   54,   60,   66,   72,   78,   90,  102 },
@@ -30,7 +30,7 @@ static const unsigned int g75_matrix_map[MCHOSE_G75_MATRIX_ROWS][MCHOSE_G75_MATR
     {   5,   11,   17,   35,   35,   35,   35,   53,   59,   65,   83,   89,   95,   95,  105,  111 }
 };
 
-static const char* const g75_led_names[MCHOSE_G75_LEDS_COUNT] =
+inline constexpr const char* g75_led_names[MCHOSE_G75_LEDS_COUNT] =
 {
     /* Col 0 */ "Key: Escape", "Key: `~", "Key: Tab", "Key: Caps Lock", "Key: Left Shift", "Key: Left Control",
     /* Col 1 */ "Key: F1", "Key: 1", "Key: Q", "Key: A", "Key: Z", "Key: Left Windows",

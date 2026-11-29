@@ -10,6 +10,10 @@
 #include "MchoseG75WiredPlugin.h"
 #include "LogManager.h"
 
+#ifndef MCHOSE_G75_PLUGIN_VERSION
+#define MCHOSE_G75_PLUGIN_VERSION "1.0.4"
+#endif
+
 MchoseG75WiredPlugin::MchoseG75WiredPlugin()
     : api(nullptr), widget(nullptr)
 {
@@ -26,8 +30,8 @@ OpenRGBPluginInfo MchoseG75WiredPlugin::GetPluginInfo()
 
     info.Name            = "MCHOSE G75 Wired Plugin";
     info.Description     = "Native driver plugin for MCHOSE G75 / G75 Pro Mechanical Keyboard (USB Wired)";
-    info.Version         = "1.0.3";
-    info.Commit          = "1.0.3";
+    info.Version         = MCHOSE_G75_PLUGIN_VERSION;
+    info.Commit          = MCHOSE_G75_PLUGIN_VERSION;
     info.URL             = "https://github.com/Qyzom/MchooseG75-OpenRGB";
     info.Location        = OPENRGB_PLUGIN_LOCATION_SETTINGS;
     info.Label           = "MCHOSE G75 Wired";
@@ -88,4 +92,6 @@ void MchoseG75WiredPlugin::Unload()
         delete widget;
         widget = nullptr;
     }
+
+    api = nullptr;
 }

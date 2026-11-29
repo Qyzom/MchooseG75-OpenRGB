@@ -10,6 +10,10 @@
 #include "MchoseG75WirelessPlugin.h"
 #include "LogManager.h"
 
+#ifndef MCHOSE_G75_PLUGIN_VERSION
+#define MCHOSE_G75_PLUGIN_VERSION "1.0.4"
+#endif
+
 MchoseG75WirelessPlugin::MchoseG75WirelessPlugin()
     : api(nullptr), widget(nullptr)
 {
@@ -26,8 +30,8 @@ OpenRGBPluginInfo MchoseG75WirelessPlugin::GetPluginInfo()
 
     info.Name            = "MCHOSE G75 Wireless Plugin";
     info.Description     = "Native driver plugin for MCHOSE G75 / G75 Pro Mechanical Keyboard (2.4G Wireless Dongle)";
-    info.Version         = "1.0.3";
-    info.Commit          = "1.0.3";
+    info.Version         = MCHOSE_G75_PLUGIN_VERSION;
+    info.Commit          = MCHOSE_G75_PLUGIN_VERSION;
     info.URL             = "https://github.com/Qyzom/MchooseG75-OpenRGB";
     info.Location        = OPENRGB_PLUGIN_LOCATION_SETTINGS;
     info.Label           = "MCHOSE G75 Wireless";
@@ -88,4 +92,6 @@ void MchoseG75WirelessPlugin::Unload()
         delete widget;
         widget = nullptr;
     }
+
+    api = nullptr;
 }

@@ -16,16 +16,16 @@ class RGBController_MchoseG75 : public RGBController
 {
 public:
     RGBController_MchoseG75(MchoseG75Controller* controller_ptr);
-    ~RGBController_MchoseG75();
+    ~RGBController_MchoseG75() override;
 
     void SetupZones();
     void ResizeZone(int zone, int new_size);
 
-    void DeviceUpdateLEDs();
+    void DeviceUpdateLEDs() override;
     void UpdateZoneLEDs(int zone);
     void UpdateSingleLED(int led);
 
-    void DeviceUpdateMode();
+    void DeviceUpdateMode() override;
 
 private:
     MchoseG75Controller* controller;

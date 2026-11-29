@@ -21,10 +21,8 @@ LogManager::~LogManager()
 
 LogManager* LogManager::get()
 {
-    if(!instance)
-    {
-        instance = new LogManager();
-    }
+    static LogManager local_instance;
+    instance = &local_instance;
     return instance;
 }
 

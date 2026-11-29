@@ -12,7 +12,12 @@
 #include "LogManager.h"
 #include <QLabel>
 #include <QVBoxLayout>
+#include <algorithm>
 #include <set>
+
+#ifndef MCHOSE_G75_PLUGIN_VERSION
+#define MCHOSE_G75_PLUGIN_VERSION "1.0.4"
+#endif
 
 void MchoseG75_DeviceUpdateLEDs(void* obj)
 {
@@ -37,27 +42,20 @@ void MchoseG75_DeviceUpdateLEDs(void* obj)
     }
 
     std::vector<RGBColor> colors(led_count);
-    RGBColor static_color = 0;
     if(active_mode == 1) // Static mode
     {
-        static_color = ctx->v_ctl->GetModeColor(1, 0);
+        RGBColor static_color = ctx->v_ctl->GetModeColor(1, 0);
         ctx->v_ctl->SetAllColors(static_color);
+        std::fill(colors.begin(), colors.end(), static_color);
+    }
+    else
+    {
+        std::copy(colors_ptr, colors_ptr + led_count, colors.begin());
     }
 
-    for(size_t i = 0; i < led_count; ++i)
+    if(brightness < 100)
     {
-        RGBColor c = (active_mode == 1) ? static_color : colors_ptr[i];
-        if(brightness < 100)
-        {
-            unsigned char r = (RGBGetRValue(c) * brightness) / 100;
-            unsigned char g = (RGBGetGValue(c) * brightness) / 100;
-            unsigned char b = (RGBGetBValue(c) * brightness) / 100;
-            colors[i] = ToRGBColor(r, g, b);
-        }
-        else
-        {
-            colors[i] = c;
-        }
+        colors = MchoseG75Controller::ScaleBrightness(colors, brightness);
     }
 
     ctx->ctl->SetLEDsDirect(colors);
@@ -104,7 +102,7 @@ void MchoseG75_RegisterKeyboard(OpenRGBPluginAPIInterface* api,
     setup.name          = ctl->GetName();
     setup.serial        = ctl->GetSerialString();
     setup.vendor        = "MCHOSE";
-    setup.version       = "1.0.3";
+    setup.version       = MCHOSE_G75_PLUGIN_VERSION;
     setup.configuration = "";
 
     setup.active_mode   = 0;
@@ -219,41 +217,7 @@ static void ScanDeviceType(OpenRGBPluginAPIInterface* api,
     while(cur_dev)
     {
         std::string dev_path = cur_dev->path ? cur_dev->path : "";
-        bool is_match = false;
-
-#ifdef _WIN32
-        if(cur_dev->interface_number == 1)
-        {
-            if(mode == MCHOSE_G75_MODE_WIRED &&
-               (cur_dev->usage_page == 0xFF00 ||
-                dev_path.find("col06") != std::string::npos ||
-                dev_path.find("Col06") != std::string::npos))
-            {
-                is_match = true;
-            }
-            else if(mode == MCHOSE_G75_MODE_WIRELESS &&
-                    (cur_dev->usage_page == 0xFF02 ||
-                     dev_path.find("col01") != std::string::npos ||
-                     dev_path.find("Col01") != std::string::npos))
-            {
-                is_match = true;
-            }
-        }
-#else
-        if(cur_dev->interface_number == 1)
-        {
-            if(mode == MCHOSE_G75_MODE_WIRED &&
-               (cur_dev->usage_page == 0 || cur_dev->usage_page == 0xFF00))
-            {
-                is_match = true;
-            }
-            else if(mode == MCHOSE_G75_MODE_WIRELESS &&
-                    (cur_dev->usage_page == 0 || cur_dev->usage_page == 0xFF02))
-            {
-                is_match = true;
-            }
-        }
-#endif
+        bool is_match = MchoseG75Controller::IsMatchingInterface(cur_dev, mode);
 
         if(is_match && !dev_path.empty() && scanned_paths_this_run.find(dev_path) == scanned_paths_this_run.end())
         {

@@ -11,7 +11,7 @@
 #include "LogManager.h"
 
 #ifndef MCHOSE_G75_PLUGIN_VERSION
-#define MCHOSE_G75_PLUGIN_VERSION "1.0.4"
+#define MCHOSE_G75_PLUGIN_VERSION "1.0.5"
 #endif
 
 MchoseG75WirelessPlugin::MchoseG75WirelessPlugin()

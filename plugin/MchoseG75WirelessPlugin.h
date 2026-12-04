@@ -10,6 +10,7 @@
 #pragma once
 
 #include <QObject>
+#include <QPointer>
 #include <QtPlugin>
 #include <vector>
 #include "OpenRGBPluginInterface.h"
@@ -45,6 +46,6 @@ public:
 
 private:
     OpenRGBPluginAPIInterface*           api;
-    QWidget*                             widget;
+    QPointer<QWidget>                    widget;
     std::vector<MchoseG75DeviceContext*> active_devices;
 };

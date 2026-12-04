@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.14)
-project(OpenRGBMchoseG75Plugin VERSION 1.0.4 LANGUAGES CXX)
+project(OpenRGBMchoseG75Plugin VERSION 1.0.5 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -48,7 +48,6 @@ add_library(MchoseG75CommonObjects OBJECT
     plugin/LogManagerStub.cpp
     plugin/MchoseG75PluginCommon.cpp
     openrgb/MchoseG75Controller.cpp
-    openrgb/RGBController_MchoseG75.cpp
 )
 target_include_directories(MchoseG75CommonObjects PRIVATE ${COMMON_INCLUDES})
 target_link_libraries(MchoseG75CommonObjects PRIVATE

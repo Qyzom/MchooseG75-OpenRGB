@@ -16,7 +16,7 @@
 #include <set>
 
 #ifndef MCHOSE_G75_PLUGIN_VERSION
-#define MCHOSE_G75_PLUGIN_VERSION "1.0.4"
+#define MCHOSE_G75_PLUGIN_VERSION "1.0.5"
 #endif
 
 void MchoseG75_DeviceUpdateLEDs(void* obj)
@@ -226,8 +226,14 @@ static void ScanDeviceType(OpenRGBPluginAPIInterface* api,
             bool already_active = false;
             for(MchoseG75DeviceContext* ctx : active_devices)
             {
-                if(ctx && ctx->path == dev_path)
+                if(!ctx)
                 {
+                    continue;
+                }
+                std::string current_loc = ctx->ctl ? ctx->ctl->GetLocation() : "";
+                if(ctx->path == dev_path || current_loc == ("HID: " + dev_path))
+                {
+                    ctx->path = dev_path;
                     already_active = true;
                     break;
                 }

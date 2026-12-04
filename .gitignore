@@ -1,17 +1,5 @@
-# Python
-__pycache__/
-*.py[cod]
-*$py.class
+# Build outputs
 *.so
-.venv
-env/
-venv/
-
-# Build outputs & PCAP dumps
-*.pcap
-*.pcapng
-*.log
-*.decomp.js
 *.exe
 *.dll
 *.o
@@ -20,10 +8,7 @@ venv/
 build/
 bin/
 openrgb_src/
-
-# Release assets
-openrgb_mchose_g75.tar.gz
-release_notes.md
+release_assets/
 
 # IDE / OS
 .idea/
